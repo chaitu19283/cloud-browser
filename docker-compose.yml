@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  cloud-browser:
+    build: ./browser
+    ports:
+      - "6080:6080"
+    volumes:
+      - ./profiles/default:/profile   # <- this is your persistence
+    shm_size: "2gb"
+    restart: unless-stopped
